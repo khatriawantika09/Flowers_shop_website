@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flower Shop</title>
+
+<style>
+/* ===== GLOBAL ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f5f5f5;transition:.4s}
+body.dark{background:#121212;color:#fff}
+.hidden{display:none}
+
+/* ===== LOGIN ===== */
+#login{
+  height:100vh;display:flex;justify-content:center;align-items:center;
+  background:linear-gradient(135deg,pink,#35635d)
+}
+.login-box{
+  background:linear-gradient(135deg,rgb(250, 178, 190),#1a4b44);padding:40px;border-radius:15px;width:300px;text-align:center;
+  animation:pop .6s ease
+}
+.login-box input,.login-box button{
+  width:100%;padding:10px;margin:10px 0
+}
+.login-box button{background:#302d30;color:#d3b5c8;border:none;cursor:pointer}
+
+/* ===== NAVBAR ===== */
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 30px;background:#e29bd0
+}
+body.dark nav{background:#1e1e1e}
+nav ul{display:flex;gap:20px;list-style:none}
+nav a{text-decoration:none;color:#000;font-weight:bold}
+body.dark nav a{color:#fff}
+
+/* ===== DASHBOARD ===== */
+#dashboard{padding:30px}
+.dashbox{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;margin-top:30px
+}
+.card{
+  background:#cca4c0;padding:40px;border-radius:20px;text-align:center;
+  font-size:18px;cursor:pointer;
+  transition:.4s;transform-style:preserve-3d
+}
+.card:hover{
+  transform:rotateY(10deg) scale(1.05);
+  box-shadow:0 20px 40px rgba(0,0,0,.3)
+}
+body.dark .card{background:#1e1e1e}
+
+/* ===== SECTIONS ===== */
+section{padding:40px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px
+}
+.box{
+  background:#fdfcfc;padding:20px;border-radius:15px;
+  transition:.4s
+}
+.box:hover{transform:translateY(-10px)}
+body.dark .box{background:#1e1e1e}
+.card{
+  background:#e4c3da;padding:40px;border-radius:20px;text-align:center;
+  font-size:18px;cursor:pointer;
+  transition:.4s
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(0,0,0,.3)
+}
+body.dark .card{background:#1e1e1e}
+
+/* ===== SECTIONS ===== */
+section{padding:40px}
+
+/* ===== PRODUCTS ===== */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.product-card{
+  background:#ece9e9;
+  border-radius:20px;
+  padding:15px;
+  text-align:center;
+  transition:.4s;
+  overflow:hidden;
+}
+
+body.dark .product-card{background:#e79999}
+
+.product-card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+
+/* SAME SIZE IMAGE */
+.product-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:15px;
+  transition:.4s;
+}
+
+.product-card:hover img{
+  transform:scale(1.1);
+}
+
+.product-card h3{margin:10px 0}
+.product-card p{color:#831d61;font-weight:bold}
+
+.product-card button{
+  margin-top:10px;
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background:#6e1e5a;
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.product-card button:hover{
+  background:#79195c;
+}
+#cartItems{
+  margin-top:20px;
+}
+
+.cart-item{
+  background:#fff;
+  padding:15px 20px;
+  border-radius:15px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+body.dark .cart-item{
+  background:#1e1e1e;
+}
+
+.cart-item button{
+  background:rgb(133, 73, 103);
+  border:none;
+  color:#fff;
+  padding:5px 10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* ===== HOME BEAUTIFUL ===== */
+#home{
+  min-height:20vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(135deg,#d6adcf,#97647c);
+  border-radius:30px;
+  animation:fadeIn 1s ease;
+}
+
+body.dark #home{
+  background:linear-gradient(135deg,#232526,#414345);
+}
+
+.home-content{
+  max-width:600px;
+  padding:40px;
+}
+
+.home-content h1{
+  font-size:45px;
+  margin-bottom:15px;
+}
+
+.home-content p{
+  font-size:18px;
+  margin-bottom:25px;
+  opacity:.9;
+}
+
+.home-content button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#e91e63;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.home-content button:hover{
+  background:#c2185b;
+  transform:scale(1.1);
+}
+/* ===== DECORATED SERVICES ===== */
+#services{
+  background:linear-gradient(135deg,#fff1eb,#ca8dac);
+  border-radius:30px;
+  animation:fadeIn 1s ease;
+}
+
+body.dark #services{
+  background:linear-gradient(135deg,#232526,#414345);
+}
+
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  margin-top:30px;
+}
+
+.service-card{
+  background:#e6c1dd;
+  padding:35px 25px;
+  border-radius:25px;
+  text-align:center;
+  transition:.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+body.dark .service-card{background:#1e1e1e}
+
+.service-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:linear-gradient(135deg,#e090bf,#d3afbe);
+  opacity:.15;
+  z-index:0;
+}
+
+.service-card:hover{
+  transform:translateY(-15px) scale(1.05);
+  box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+
+.service-icon{
+  font-size:45px;
+  margin-bottom:15px;
+  z-index:1;
+  position:relative;
+}
+
+.service-card h3,
+.service-card p{
+  position:relative;
+  z-index:1;
+}
+
+.service-card p{
+  margin-top:10px;
+  opacity:.9;
+}
+/* ===== DECORATED ABOUT ===== */
+#about{
+  background:linear-gradient(135deg,#fdfbfb,#ebedee);
+  border-radius:30px;
+  padding:60px 40px;
+  animation:fadeIn 1s ease;
+}
+
+body.dark #about{
+  background:linear-gradient(135deg,#1f1f1f,#2c2c2c);
+}
+
+.about-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+@media(max-width:768px){
+  .about-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+
+.about-text h2{
+  font-size:36px;
+  margin-bottom:15px;
+}
+
+.about-text p{
+  font-size:17px;
+  line-height:1.7;
+  opacity:.9;
+}
+
+.about-features{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin-top:25px;
+}
+
+.feature-box{
+  background:#eeacde;
+  padding:20px;
+  border-radius:20px;
+  display:flex;
+  gap:15px;
+  align-items:center;
+  transition:.4s;
+}
+
+body.dark .feature-box{background:#1e1e1e}
+
+.feature-box:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+.feature-icon{
+  font-size:30px;
+}
+/* ===== DECORATED GALLERY ===== */
+#gallery{
+  background:linear-gradient(135deg,#fff1eb,#e4a1c0);
+  border-radius:30px;
+  padding:60px 40px;
+  animation:fadeIn 1s ease;
+}
+
+body.dark #gallery{
+  background:linear-gradient(135deg,#232526,#414345);
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  margin-top:30px;
+}
+
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  transition:.4s;
+}
+
+.gallery-item img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  transition:.6s;
+}
+
+/* HOVER EFFECT */
+.gallery-item:hover img{
+  transform:scale(1.2) rotate(2deg);
+  filter:brightness(80%);
+}
+
+.gallery-item::after{
+  content:"🌸 View";
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  color:#e2badd;
+  background:rgba(0,0,0,.35);
+  opacity:0;
+  transition:.4s;
+}
+
+.gallery-item:hover::after{
+  opacity:1;
+}
+
+.gallery-item:hover{
+  transform:translateY(-10px);
+}
+/* ===== DECORATED CONTACT ===== */
+#contact{
+  background:linear-gradient(135deg,#fdfbfb,#ebedee);
+  border-radius:30px;
+  padding:60px 40px;
+  animation:fadeIn 1s ease;
+}
+
+body.dark #contact{
+  background:linear-gradient(135deg,#1f1f1f,#2c2c2c);
+}
+
+.contact-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+@media(max-width:768px){
+  .contact-container{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+}
+
+.contact-info h2{
+  font-size:36px;
+  margin-bottom:15px;
+}
+
+.contact-info p{
+  font-size:17px;
+  line-height:1.7;
+  opacity:.9;
+}
+
+.contact-details{
+  margin-top:25px;
+}
+
+.contact-box{
+  background:#fff;
+  padding:18px 22px;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:15px;
+  transition:.4s;
+}
+
+body.dark .contact-box{background:#1e1e1e}
+
+.contact-box:hover{
+  transform:translateX(10px);
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+.contact-icon{
+  font-size:26px;
+}
+
+/* CONTACT FORM */
+.contact-form{
+  background:#fff;
+  padding:30px;
+  border-radius:25px;
+}
+
+body.dark .contact-form{background:#1e1e1e}
+
+.contact-form h3{
+  margin-bottom:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:15px;
+  border:1px solid #ccc;
+  outline:none;
+}
+
+.contact-form textarea{resize:none;height:120px}
+
+.contact-form button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background:#e277c2;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.contact-form button:hover{
+  background:#c95d9f;
+  transform:scale(1.05);
+}
+
+/* animation */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== GALLERY ===== */
+
+.product img{
+  width:100%;border-radius:15px;transition:.4s
+}
+.product img:hover{transform:scale(1.1)}
+
+/* ===== ANIMATION ===== */
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav ul{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="login">
+  <div class="login-box">
+    <h2>🌸 Flower Shop</h2>
+    <input id="email" placeholder="Email">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p onclick="signup()" style="cursor:pointer;color:#0e0c0c">Sign Up</p>
+  </div>
+</div>
+
+<!-- ===== WEBSITE ===== -->
+<div id="website" class="hidden">
+
+<nav>
+  <h2>🌸 Flower Shop</h2>
+  <ul>
+    <li><a onclick="show('home')">Home</a></li>
+    <li><a onclick="show('products')">Products</a></li>
+    <li><a onclick="show('services')">Services</a></li>
+    <li><a onclick="show('about')">About</a></li>
+    <li><a onclick="show('gallery')">Gallery</a></li>
+    <li><a onclick="show('contact')">Contact</a></li>
+    <li><a onclick="show('cart')">Cart </a></li>
+
+  </ul>
+  <div>
+    <button onclick="toggleTheme()">🌙</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <h2>Dashboard</h2>
+  <div class="dashbox">
+    <div class="card" onclick="show('products')">🌹 Products</div>
+    <div class="card" onclick="show('gallery')"> 🌷 Gallery</div>
+    <div class="card" onclick="show('services')">😍 Services</div>
+    <div class="card" onclick="show('about')"> 💖About</div>
+    <div class="card" onclick="show('cart')">🛒 Cart</div>
+  </div>
+</div>
+
+<!-- HOME -->
+<section id="home" class="hidden">
+  <h2>WELCOME <br> TO FLOWERS WORLD </h2>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="hidden">
+  <h2>Products</h2>
+  <div class="product-grid">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1633002301253-9dbe6b979a53?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+            <h3>Red Roses</h3>
+            <p>2800 RS</p>
+            <button onclick="addToCart('Red Roses',2800)">Add</button>
+        </div>
+        <div class="product-card">
+            <img src="https://www.saharanpurnursery.in/cdn/shop/files/top-15-air-cleaning-purifying-houseplants-NASA-Clean-Air-Study-healthy-clean-living-gerbera_700x700.jpg?v=1718611184" >
+            <h3>Pink Gerbera</h3>
+            <p>1700 RS</p>
+            <button onclick="addToCart('Pink Gerbera',1700)">Add</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.ctfassets.net/i3tkg7dt3kro/63FGq7L4NaWBLjl27vDtdZ/2e076e0c74a7c22ad3ed3bd44ec11086/6-11_Meaning-of-Sunflowers_Images.jpg?w=1920&fm=webp&q=70">
+            <h3>sun flower</h3>
+            <p>800 RS</p>
+            <button onclick="addToCart(' sun flower ',800)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_cutS-blxXZZVMt7R1QotLO4I10kKa3vpDg&s">
+            <h3>Daisy</h3>
+            <p>3000 RS</p>
+            <button onclick="addToCart('Daisy',3000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://www.gardendesign.com/pictures/images/900x705Max/site_3/pink-twinkle-tiger-lily-asiatic-lily-garden-design_11076.jpg">
+            <h3>lily</h3>
+            <p>600 RS</p>
+            <button onclick="addToCart('lily',600)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhCLF3Y4JjC1cwhqR2eynUL2R3ayeUziR7mw&s">
+            <h3>tulip</h3>
+            <p>900 RS</p>
+            <button onclick="addToCart('tulip',900)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://fromyouflowers.pk/wp-content/uploads/2020/12/Eternal-Love.jpg.webp">
+            <h3>basket of roses</h3>
+            <p>500 RS</p>
+            <button onclick="addToCart('basket of roses',500)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://thumbs.dreamstime.com/b/jasmine-beautiful-white-flower-green-leaves-38867601.jpg">
+            <h3>Jasminum</h3>
+            <p>3000 RS</p>
+            <button onclick="addToCart('Jasminum',3000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Tagetes_erecta_chendumalli_chedi.jpg/960px-Tagetes_erecta_chendumalli_chedi.jpg">
+            <h3>Marigold</h3>
+            <p>7000 RS</p>
+            <button onclick="addToCart('Marigold',7000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://awakeningshealth.com/wp-content/uploads/2021/09/Untitled-design-8-1.jpg">
+            <h3>Lotus</h3>
+            <p>980 RS</p>
+            <button onclick="addToCart('Lotus',980)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://hips.hearstapps.com/hmg-prod/images/blue-orchids-680fd35494748.jpg?resize=980:*">
+            <h3>Blue Orchid</h3>
+            <p>720 RS</p>
+            <button onclick="addToCart('Blue Orchid',720)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVOtPvyB-5w6rch7tRp6W3tQKkL_SZzbH8GA&s">
+            <h3>Black Rose</h3>
+            <p>1370 RS</p>
+            <button onclick="addToCart('Black Rose',1370)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Mohavea_confertiflora_1.jpg">
+            <h3>Ghost Flower</h3>
+            <p>908 RS</p>
+            <button onclick="addToCart('Ghost Flower',908)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://media.houseandgarden.co.uk/photos/66165dbebb238cb032f6af1e/1:1/w_4016,h_4016,c_limit/976728714">
+            <h3>peonies</h3>
+            <p>2887 RS</p>
+            <button onclick="addToCart('peonies',2887)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://www.shutterstock.com/image-photo/closeup-view-lavender-sprig-purple-260nw-2499116333.jpg">
+            <h3>Lavender</h3>
+            <p>2000 RS</p>
+            <button onclick="addToCart('Lavender',2000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl5W-0GshbCUAhand3Ng0IO10UmhHRcagKDg&s">
+            <h3>Zinnia</h3>
+            <p>4000 RS</p>
+            <button onclick="addToCart('Zinnia',4000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://cdn.britannica.com/04/118304-050-585EBE37/Corn-poppy.jpg">
+            <h3>Poppy</h3>
+            <p>3000 RS</p>
+            <button onclick="addToCart('Poppy',3000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://www.palmers.co.nz/cdn/shop/files/ANTHURIUM-AMANTE-PINK_800x.jpg?v=1733277410">
+            <h3>Anthurium</h3>
+            <p>5000RS</p>
+            <button onclick="addToCart('Anthurium',5000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://theluvbox.pk/cdn/shop/files/8958c59e-e2fe-447d-9155-41deb52f345d.webp?v=1750780443">
+            <h3>mix flowers</h3>
+            <p>908 RS</p>
+            <button onclick="addToCart('mix flowers',908)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://assets.eflorist.com/assets/products/PZM_/T228-1A.jpg?impolicy=hero&impolicy=hero">
+            <h3>lily basket</h3>
+            <p>900RS</p>
+            <button onclick="addToCart('lily basket',900)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://www.dutchgrown.com/cdn/shop/files/Cosmons_Astroanguineus-1.jpg?v=1695133541">
+            <h3>Chocolate Cosmos</h3>
+            <p>1000 RS</p>
+            <button onclick="addToCart('Chocolate Cosmos',1000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://www.thespruce.com/thmb/mE9-28XFACXl657Q3efps9rbqaY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/hibiscus-growing-guide-5192541-hero-615db48a744245c49517f7f4bef54d18.JPG">
+            <h3>Hibiscus</h3>
+            <p>2000RS</p>
+            <button onclick="addToCart('Hibiscus',2000)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQym4lMNhLd-31IV9IR690zBnYE1b9X2p8Gwg&s">
+            <h3>Tuberose (Rajnigandha)</h3>
+            <p>1200RS</p>
+            <button onclick="addToCart('Tuberose (Rajnigandha)',1200)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdX2DJJIEfhUg3G1RBmbEmcgcjFBpuR0PJZA&s">
+            <h3>pink roses </h3>
+            <p>1200RS</p>
+            <button onclick="addToCart( 'pink roses',1200)">Add</button>
+    </div>
+    <div class="product-card">
+            <img src="https://cdn.mos.cms.futurecdn.net/Unb3SkkgZxz9HCbYCAnvPo.jpg">
+            <h3>green flowers</h3>
+            <p>1200RS</p>
+            <button onclick="addToCart('green flowers',1200)">Add</button>
+    </div>
+</section>
+<!-- CART -->
+<section id="cart" class="hidden">
+  <h2>🛒 Your Cart</h2>
+
+  <div id="cartItems"></div>
+
+  <h3 id="totalPrice">Total: 0 RS</h3>
+
+  <button onclick="clearCart()" style="
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#cf4dba;
+    color:#fff;
+    cursor:pointer;
+  ">Clear Cart</button>
+  <br><br>
+<button onclick="placeOrder()" style="
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  background:rgb(212, 101, 203);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+">
+   Place Order
+</button>
+
+<h3 id="orderMsg" style="margin-top:20px;color:rgb(206, 74, 162);"></h3>
+</section>
+<section id="success" class="hidden">
+  <h2>🎉 Order Successful!</h2>
+  <p>💐 Your Order Has Been Successful</p>
+  <p>🚚 You will recive your flowers soon Thank you </p>
+  <br>
+  <button onclick="show('products')" style="
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#f178f5;
+    color:#fff;
+    cursor:pointer;
+  ">
+    Continue Shopping 🌸
+  </button>
+</section>
+
+
+
+<section id="services" class="hidden">
+  <h2>🌼 Our Services</h2>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-icon">💍🌸</div>
+      <h3>Wedding Flowers</h3>
+      <p>Beautiful floral arrangements for your big day 💖</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🎉🌺</div>
+      <h3>Event Decoration</h3>
+      <p>Make your events colorful, elegant and memorable ✨</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🚚💐</div>
+      <h3>Gift Delivery</h3>
+      <p>Fresh flowers delivered safely & on time 🌷</p>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="about" class="hidden">
+  <div class="about-container">
+
+    <div class="about-text">
+      <h2>💐 About Our Flower Shop</h2>
+      <p>
+        We are not only deliver you flowers 🌸,  
+        we are deliver emtions , memories and smiles  💖  
+        every bouquet and flowers are fresh with beautiful fragernce🌷
+      </p>
+
+      <div class="about-features">
+        <div class="feature-box">
+          <div class="feature-icon">🌿</div>
+          <div>100% Fresh Flowers</div>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon">🚚</div>
+          <div>Fast & Safe Delivery</div>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon">💝</div>
+          <div>Made with Love</div>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon">😊</div>
+          <div>Happy Customers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <h2>🌼 Why Choose Us?</h2>
+      <p>
+        Be it a wedding 💍, a birthday 🎂, or a special moment ✨, 
+        we make every occasion extra special with flowers 🌹
+      </p>
+    </div>
+
+  </div>
+</section>
+<section id="gallery" class="hidden">
+  <h2>📸 Flower Gallery 🌷</h2>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="https://flowerbouquet.pk/cdn/shop/articles/jhs.webp?v=1736793654&width=1100">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://sendflowerspksdf.b-cdn.net/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-05-at-4.36.36-PM.jpeg">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://cdn.netflorist.co.za/layout/ResponsiveImages/311X397/NETBQ001.jpg">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRjoJKkqymNt_VENx2sisroyJW7qVU0g23sg&s">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6nSLLc9D463cd-Po4qWogoPo3f-wlIGAL1A&s">
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAKpgzOQDFcg2-guXc80jG0jVXJpfAHK2kuw&s">
+    </div>
+
+  </div>
+</section>
+
+
+<section id="contact" class="hidden">
+  <div class="contact-container">
+
+    <!-- LEFT INFO -->
+    <div class="contact-info">
+      <h2>📞 Contact Us 💌</h2>
+      <p>
+        “Whether you have a question 🤔, want to place an order 🛒,
+        or just want to say hello 👋 —
+        we’re always right here 🌷.”
+      </p>
+
+      <div class="contact-details">
+
+        <div class="contact-box">
+          <div class="contact-icon">📍</div>
+          <div>Flower Street, Bloom City</div>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-icon">📧</div>
+          <div>flowershop@gmail.com</div>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-icon">📞</div>
+          <div>0332999044</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="contact-form">
+      <h3>🌸 Send Us a Message</h3>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea placeholder="Your Message"></textarea>
+      <button>💐 Send Message</button>
+    </div>
+
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ===== AUTH ===== */
+function login(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("website").classList.remove("hidden");
+}
+function signup(){alert("Account created! Login now");}
+function logout(){location.reload();}
+
+/* ===== PAGE SWITCH ===== */
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+/* ===== THEME ===== */
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+  cart.push({name, price});
+  total += price;
+  renderCart();
+  alert(name + " added to cart 🌸");
+}
+
+function renderCart(){
+  let cartItems = document.getElementById("cartItems");
+  cartItems.innerHTML = "";
+
+  cart.forEach((item, index) => {
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <span>${item.name} - ${item.price} RS</span>
+        <button onclick="removeItem(${index})">X</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("totalPrice").innerText =
+    "Total: " + total + " RS";
+}
+
+function removeItem(index){
+  total -= cart[index].price;
+  cart.splice(index,1);
+  renderCart();
+}
+
+function clearCart(){
+  cart = [];
+  total = 0;
+  renderCart();
+}
+function placeOrder(){
+  if(cart.length === 0){
+    alert("🛒 Cart empty hai!");
+    return;
+  }
+
+  // Order successful
+  cart = [];
+  total = 0;
+  renderCart();
+
+  show("success");
+}
+</script>
+
+</body>
+</html>
